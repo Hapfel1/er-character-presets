@@ -489,21 +489,26 @@ def publish_preset(row: dict, checked: dict) -> str:
     return preset_id
 
 
-def acquire_lock() -> None:
+def lock_name(row: dict) -> str:
+    """Lock branch serializing publishes; ER characters share the issue flow's lock."""
+    if row["kind"] == "character" and row["game"] == "er":
+        return "id-assignment-lock"
+    return "dropbox-publish-lock"
+
+
+def acquire_lock(name: str) -> None:
+    """Create branch name at main's head; only one run can. Waits up to 15 minutes."""
     main_sha = gh("GET", "git/ref/heads/main")["object"]["sha"]
-    for _ in range(20):
-        if (
-            gh("POST", "git/refs", json={"ref": "refs/heads/id-assignment-lock", "sha": main_sha})
-            is not None
-        ):
+    for _ in range(110):
+        if gh("POST", "git/refs", json={"ref": f"refs/heads/{name}", "sha": main_sha}) is not None:
             return
         time.sleep(8)
-    raise RuntimeError("could not acquire the id-assignment-lock branch")
+    raise RuntimeError(f"lock branch {name} is still held; delete it if no publish is running")
 
 
-def release_lock() -> None:
+def release_lock(name: str) -> None:
     try:
-        gh("DELETE", "git/refs/heads/id-assignment-lock")
+        gh("DELETE", f"git/refs/heads/{name}")
     except requests.HTTPError:
         pass
 
@@ -628,18 +633,19 @@ def publish(number: int) -> int:
             close_issue(number, f"Not published: {exc}", "not_planned")
             delete_submission(row["id"])
             return 1
-        lock = row["kind"] == "character" and row["game"] == "er"
-        if lock:
-            acquire_lock()
+        lock = lock_name(row)
+        acquire_lock(lock)
         try:
+            # Ids are picked from main as the previous publish left it
+            git("fetch", "-q", "origin", "main")
+            git("reset", "-q", "--hard", "origin/main")
             if row["kind"] == "appearance":
                 new_id = publish_preset(row, checked)
             else:
                 new_id = publish_character(row, checked)
             push_commit(f"feat: add {row['game']} {new_id} - {row['name'][:60]}")
         finally:
-            if lock:
-                release_lock()
+            release_lock(lock)
     delete_submission(row["id"])
     close_issue(number, f"Published as `{new_id}`.", "completed")
     return 0
