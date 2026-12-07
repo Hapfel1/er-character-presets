@@ -7,6 +7,9 @@ on:
     branches: [main]
     paths:
       - 'presets/**'
+      - 'ds1/presets/**'
+      - 'ds2/presets/**'
+      - 'ds3/presets/**'
       - '.github/scripts/sync_index.py'
       - '.github/workflows/sync-index.yml'
   workflow_dispatch:
@@ -33,17 +36,18 @@ jobs:
           python-version: '3.11'
 
       - name: Rebuild index.json
-        run: python .github/scripts/sync_index.py
+        run: for d in "" ds1 ds2 ds3; do python .github/scripts/sync_index.py $d; done
 
       - name: Commit and push
         run: |
-          if git diff --quiet -- index.json; then
+          INDEXES="index.json ds1/index.json ds2/index.json ds3/index.json"
+          if git diff --quiet -- $INDEXES; then
             echo "No index changes"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.json
+          git add $INDEXES
           git commit -m "chore: sync index.json"
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then
@@ -52,9 +56,9 @@ jobs:
             # main moved: rebuild on top of it instead of merging index.json
             git fetch origin main
             git reset --hard origin/main
-            python .github/scripts/sync_index.py
-            git diff --quiet -- index.json && exit 0
-            git add index.json
+            for d in "" ds1 ds2 ds3; do python .github/scripts/sync_index.py $d; done
+            git diff --quiet -- $INDEXES && exit 0
+            git add $INDEXES
             git commit -m "chore: sync index.json"
           done
           exit 1
