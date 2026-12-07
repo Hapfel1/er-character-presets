@@ -335,7 +335,8 @@ def open_review_issue(row: dict, checked: dict) -> int:
 def intake() -> int:
     kind = os.environ["CONTENT_KIND"]
     ensure_labels()
-    cutoff = (datetime.now(UTC) - UNFINISHED_AFTER).isoformat()
+    # "Z" form: a "+00:00" offset would reach PostgREST as a space
+    cutoff = (datetime.now(UTC) - UNFINISHED_AFTER).strftime("%Y-%m-%dT%H:%M:%SZ")
     for row in rest(
         "GET",
         f"submissions?select=id&kind=eq.{kind}&status=eq.awaiting_files&created_at=lt.{cutoff}",
