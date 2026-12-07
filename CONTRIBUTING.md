@@ -12,13 +12,15 @@ In ER Save Manager:
 1. Go to the **Appearance** tab
 2. Click on "Browse Community Presets"
 3. Go to the Contribute Tab
-4. Make sure you are logged in with GitHub into your browser
-5. Select your character slot
-6. Fill in the other details
-7. Attach fitting images
-8. Click on Submit
-9. Drag and drop the zip that opened into the Issue body
-10. Click on Create
+4. Select your preset slot (Elden Ring) or character (Dark Souls)
+5. Fill in the other details and attach fitting images
+6. Tick the terms checkbox
+7. Click on **Submit Preset**
+
+No GitHub account is needed. The submission shows up here as a review issue,
+and goes live once it is approved. **Submit via GitHub** (Elden Ring only)
+opens a prefilled issue instead: log into GitHub first, drag and drop the zip
+that opened into the issue body and click Create.
 
 ## Submission Terms
 
