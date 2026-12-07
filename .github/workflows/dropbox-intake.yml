@@ -35,6 +35,7 @@ jobs:
       - name: Intake
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CONTENT_KIND: appearance
         run: python .github/scripts/dropbox.py intake

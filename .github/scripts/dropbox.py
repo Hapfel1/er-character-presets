@@ -10,7 +10,7 @@ publish: on the "approved" label, writes the submission into the game's
 folder, updates that game's index.json, pushes to main and deletes the
 submission from Supabase. decline: deletes it without publishing.
 
-Environment: SUPABASE_SERVICE_KEY, GITHUB_TOKEN, GITHUB_REPOSITORY and
+Environment: SUPABASE_SERVICE_KEY, optional SUPABASE_URL, GITHUB_TOKEN, GITHUB_REPOSITORY and
 CONTENT_KIND ("appearance" for the preset repository, "character" for the
 library). ER content sits at the repository root, ds1/ds2/ds3 in folders.
 """
@@ -32,7 +32,8 @@ from pathlib import Path
 import requests
 from PIL import Image
 
-SUPABASE_URL = "https://rnsrvcfjzsgrgiwvsbub.supabase.co"
+# SUPABASE_URL points a test repository at the staging project
+SUPABASE_URL = os.environ.get("SUPABASE_URL") or "https://rnsrvcfjzsgrgiwvsbub.supabase.co"
 BUCKET = "submissions"
 GITHUB_API = "https://api.github.com"
 BOT = "github-actions[bot]"
