@@ -1,0 +1,35 @@
+{
+  "id": "preset_000",
+  "name": "Hapfel",
+  "author": "Hapfel",
+  "tags": [
+    "female",
+    "original",
+    "realistic",
+    "young"
+  ],
+  "description": "OC from the creator of the tool",
+  "appearance": {
+    "format": "dsr_appearance",
+    "version": 1,
+    "body_type": 0,
+    "physique": 1,
+    "face_type": 4,
+    "hair_type": 7,
+    "color_preset": 9,
+    "hair_rgba": [
+      0.9803921580314636,
+      0.3921568691730499,
+      0.23529411852359772,
+      1.0
+    ],
+    "eye_rgba": [
+      0.9803921580314636,
+      0.3921568691730499,
+      0.23529411852359772,
+      1.0
+    ],
+    "face_data": "88697e8b7589767594977376746b99788a876f7884935faca393a79d71636388856f5e5b6ca86f87779ab28f9576ad99aa0c987998755aa04295759d786963865e876c8893608a3f8d9f36cb6a8e9772a57c7cae6073786277678f6c419b758b7b4aa290"
+  },
+  "created": "2026-12-08"
+}

@@ -1,4 +1,23 @@
 {
   "version": "1.0",
-  "presets": []
+  "presets": [
+    {
+      "id": "preset_000",
+      "name": "Hapfel",
+      "author": "Hapfel",
+      "tags": [
+        "female",
+        "original",
+        "realistic",
+        "young"
+      ],
+      "description": "OC from the creator of the tool",
+      "created": "2026-12-08",
+      "data_url": "presets/preset_000/data.json",
+      "screenshot_url": "presets/preset_000/preview.png",
+      "face_url": "presets/preset_000/face.png",
+      "body_url": "presets/preset_000/body.png"
+    }
+  ],
+  "last_updated": "2026-12-08T23:19:11Z"
 }
