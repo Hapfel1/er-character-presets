@@ -1,9 +1,12 @@
 name: Drop Box Intake
 
 # Turns finished in-app submissions into review issues and forwards reports.
+# Supabase starts it through workflow_dispatch when a submission is finished or
+# a report arrives; the daily run removes abandoned uploads and catches a
+# missed start.
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "41 3 * * *"
   workflow_dispatch:
 
 concurrency:
