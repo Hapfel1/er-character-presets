@@ -33,7 +33,7 @@ jobs:
       - name: Install the save manager
         run: python -m pip install --disable-pip-version-check "er-save-manager @ git+https://github.com/Hapfel1/er-save-manager@${APP_SHA}"
         env:
-          APP_SHA: 3109824542d798d8edcd76bd0802e95b8523ef46
+          APP_SHA: c33b4c0c9de3be2916978cad7c731dac4897b1c6
 
       - name: Intake
         env:
