@@ -1,4 +1,22 @@
 {
   "version": "1.0",
-  "presets": []
+  "presets": [
+    {
+      "id": "preset_000",
+      "name": "Satan",
+      "author": "Hapfel",
+      "tags": [
+        "female",
+        "realistic",
+        "elder"
+      ],
+      "description": "Old Man",
+      "created": "2026-12-08",
+      "data_url": "presets/preset_000/data.json",
+      "screenshot_url": "presets/preset_000/preview.png",
+      "face_url": "presets/preset_000/face.png",
+      "body_url": "presets/preset_000/body.png"
+    }
+  ],
+  "last_updated": "2026-12-08T23:50:48Z"
 }
