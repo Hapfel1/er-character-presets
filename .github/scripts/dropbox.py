@@ -143,6 +143,20 @@ def check_image(data: bytes, name: str) -> None:
         raise Rejected(f"{name} is not a readable image") from exc
 
 
+def tags_with_body_type(row: dict, appearance: object) -> list[str]:
+    """row's tags with the body type tag read from a DS appearance in front
+    and any chosen "male"/"female" tag dropped. ER tags stay as chosen."""
+    tags = list(row["tags"])
+    try:
+        from er_save_manager.community_dropbox import body_type_tag
+    except ImportError:
+        return tags
+    body = body_type_tag(row["game"], appearance)
+    if not body:
+        return tags
+    return [body] + [t for t in tags if t.lower() not in ("male", "female")]
+
+
 def check_appearance(game: str, data: bytes) -> dict:
     try:
         payload = json.loads(data.decode("utf-8"))
@@ -270,11 +284,14 @@ def ensure_labels() -> None:
 
 
 def summary_lines(row: dict, checked: dict) -> list[str]:
+    shown_tags = (
+        tags_with_body_type(row, checked["appearance"]) if "appearance" in checked else row["tags"]
+    )
     lines = [
         f"Game: {GAME_NAMES[row['game']]}",
         f"Name: {row['name']}",
         f"Contributor: {row['contributor']}",
-        f"Tags: {', '.join(row['tags']) or '-'}",
+        f"Tags: {', '.join(shown_tags) or '-'}",
     ]
     meta = checked.get("metadata") or {}
     if meta:
@@ -470,7 +487,7 @@ def publish_preset(row: dict, checked: dict) -> str:
                 "id": preset_id,
                 "name": row["name"],
                 "author": row["contributor"],
-                "tags": row["tags"],
+                "tags": tags_with_body_type(row, checked["appearance"]),
                 "description": row["description"],
                 "appearance": checked["appearance"],
                 "created": datetime.now(UTC).strftime("%Y-%m-%d"),
