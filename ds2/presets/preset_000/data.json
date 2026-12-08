@@ -1,0 +1,18 @@
+{
+  "id": "preset_000",
+  "name": "Hapfel",
+  "author": "Hapfel",
+  "tags": [
+    "male",
+    "original",
+    "realistic",
+    "young"
+  ],
+  "description": "OC from the creator of this tool",
+  "appearance": {
+    "format": "ds2_appearance",
+    "version": 1,
+    "block": "660044000011222222806a55804b648002000400ff060f00050001051000100d0309f4ffff0af803040003071011ff0ceaf103050ff915060103fe0aef0405f4f3130000000000000000000000000000000000000000000000000000000000000e0703fffe0400fffe0403f701fe03fdf9fd090704fef9ff0209fa06f7fb0604fdfe02ffff00ff03fb04fc02000000fffc080100189f0600ff151900000000001e000000"
+  },
+  "created": "2026-12-08"
+}
