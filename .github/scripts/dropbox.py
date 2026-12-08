@@ -285,6 +285,9 @@ def summary_lines(row: dict, checked: dict) -> list[str]:
         stats = meta.get("stats")
         if isinstance(stats, dict):
             lines.append(", ".join(f"{k} {v}" for k, v in list(stats.items())[:12]))
+        mods = meta.get("mods")
+        if isinstance(mods, list) and mods:
+            lines.append(f"Mods: {', '.join(str(m) for m in mods)}")
         mod = meta.get("mod_info") or meta.get("overhaul_mod")
         if isinstance(mod, dict) and mod.get("name"):
             lines.append(f"Mod: {mod.get('name')} {mod.get('version', '')}")
@@ -592,6 +595,7 @@ def publish_character(row: dict, checked: dict) -> str:
         "playtime",
         "playtime_seconds",
         "has_dlc",
+        "mods",
         "equipment",
         "requires_mod",
         "mod_info",
